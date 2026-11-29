@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEROVISION | Aerospace Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+    </script>
+    <style>
+        .preset-bar, .camera-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .mini-btn {
+            padding: 6px 11px;
+            border-radius: 6px;
+            background: #132238;
+            color: #d8eaff;
+            border: 1px solid #2a466b;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mini-btn:hover, .mini-btn.active-preset {
+            background: #168bd2;
+            color: #ffffff;
+            border-color: #00e5ff;
+        }
+        .flight-banner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            margin: 14px 0;
+            border-radius: 8px;
+            background: #0d1c30;
+            border: 1px solid #243b5a;
+        }
+        .shortcut-hint {
+            font-size: 0.78rem;
+            color: #8292aa;
+            margin-top: 6px;
+        }
+        #wing-3d-container:fullscreen {
+            width: 100vw !important;
+            height: 100vh !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✈</span>
+            <div>
+                <h2>AEROVISION</h2>
+                <small>AEROSPACE LAB</small>
+            </div>
+        </div>
+
+        <div class="nav-title">WORKSPACE</div>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#" class="nav-link" data-page="laboratory">✈ Wing Laboratory</a>
+            <a href="#" class="nav-link" data-page="windtunnel">〰 Wind Tunnel</a>
+            <a href="#" class="nav-link" data-page="physics">∑ Physics Engine</a>
+            <a href="#" class="nav-link" data-page="performance">▥ Performance</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            SYSTEM ONLINE
+            <small> AEROVISION v2.0 PRO</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">AEROSPACE / WORKSPACE</p>
+                <h2 id="page-title">Simulation Dashboard</h2>
+            </div>
+
+            <div class="top-right">
+                <span class="live-status">● SYSTEM READY</span>
+                <div class="user-avatar">AV</div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">AERODYNAMICS RESEARCH ENVIRONMENT</p>
+                <h1>Welcome to <span>AEROVISION</span></h1>
+                <p>Explore airflow. Understand aerodynamics. Engineer flight.</p>
+            </div>
+            <div class="wing-symbol">✈</div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active-page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Mission Overview</h2>
+                    <p>Your aerodynamic simulation workspace</p>
+                </div>
+                <span class="date-label">VIRTUAL LABORATORY</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">〰</div>
+                    <p>WIND VELOCITY</p>
+                    <h2 id="dash-card-wind">2.0 <small>m/s</small></h2>
+                    <span>Active tunnel speed</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">↗</div>
+                    <p>ANGLE OF ATTACK</p>
+                    <h2 id="dash-card-aoa">4.0°</h2>
+                    <span>Current wing pitch</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◈</div>
+                    <p>AIR DENSITY</p>
+                    <h2 id="dash-card-density">1.225 <small>kg/m³</small></h2>
+                    <span>Fluid medium density</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✈</div>
+                    <p>AIRFOIL PROFILE</p>
+                    <h2 id="dash-card-naca">NACA 0012</h2>
+                    <span>Active 3D geometry</span>
+                </div>
+
+            </div>
+
+            <div class="workspace-grid">
+
+                <div class="panel simulation-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Simulation Environment</h3>
+                            <p>Virtual aerodynamic workspace</p>
+                        </div>
+                        <span class="tag">PREVIEW</span>
+                    </div>
+
+                    <div class="simulation-visual">
+                        <div class="radar-circle"></div>
+                        <div class="aircraft">✈</div>
+                        <div class="airflow-line line-one"></div>
+                        <div class="airflow-line line-two"></div>
+                        <div class="airflow-line line-three"></div>
+                        <div class="visual-label">WING SIMULATION VIEW</div>
+                        <p>3D NACA morphing, wingtip vortices &amp; stall physics active</p>
+                    </div>
+                </div>
+
+                <div class="panel controls-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Simulation Controls</h3>
+                            <p>Adjust operating parameters</p>
+                        </div>
+                    </div>
+
+                    <div class="control-item">
+                        <label>Wind Velocity <span id="dash-wind-val">2.0 m/s</span></label>
+                        <input type="range" id="dash-wind-slider" min="0.5" max="15" step="0.5" value="2">
+                    </div>
+
+                    <div class="control-item">
+                        <label>Angle of Attack <span id="dash-aoa-val">4.0°</span></label>
+                        <input type="range" id="dash-aoa-slider" min="-5" max="25" step="0.5" value="4">
+                    </div>
+
+                    <div class="control-item">
+                        <label>Air Density <span id="dash-density-val">1.225 kg/m³</span></label>
+                        <input type="range" id="dash-density-slider" min="0.02" max="1.5" step="0.02" value="1.225">
+                    </div>
+
+                    <button class="primary-button" id="start-button">
+                        INITIALIZE SIMULATION →
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="bottom-grid">
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Aerodynamic Performance</h3>
+                            <p>Lift coefficient stall curve</p>
+                        </div>
+                    </div>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+
+                <div class="panel project-panel">
+                    <h3>Project Information</h3>
+                    <div class="info-row">
+                        <span>Project</span>
+                        <strong>AEROVISION</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Domain</span>
+                        <strong>Aerodynamics</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Platform</span>
+                        <strong>Web Application</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Version</span>
+                        <strong>2.0.0 (Full Suite)</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Developed By</span>
+                        <strong>Anand Srivastava</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Status</span>
+                        <strong>Complete</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WING LABORATORY -->
+        <section id="laboratory" class="page">
+            <div class="panel placeholder-panel">
+            <div class="wing-viewer">
+
+                <!-- Camera & Viewport Controls -->
+                <div class="camera-bar">
+                    <span style="font-size: 0.8rem; color: #8292aa; font-weight: 600;">CAMERA VIEW:</span>
+                    <button type="button" class="mini-btn cam-btn active-preset" data-cam="iso">Isometric</button>
+                    <button type="button" class="mini-btn cam-btn" data-cam="side">Side Profile</button>
+                    <button type="button" class="mini-btn cam-btn" data-cam="top">Top Planform</button>
+                    <button type="button" class="mini-btn cam-btn" data-cam="front">Front Edge</button>
+                    <button type="button" class="mini-btn" id="fullscreen-btn" style="margin-left: auto;">⛶ Fullscreen 3D</button>
+                </div>
+
+                <div id="wing-3d-container"></div>
+
+                <div class="wind-controls" style="flex-wrap: wrap; gap: 14px;">
+
+                    <div class="wind-speed-control">
+                        <label for="wind-speed">
+                            Wind Velocity:
+                            <span id="wind-speed-value">2.0 m/s</span>
+                        </label>
+                        <input type="range" id="wind-speed" min="0.5" max="15" step="0.5" value="2">
+                    </div>
+
+                    <div class="wind-speed-control">
+                        <label for="aoa-slider">
+                            Angle of Attack (α):
+                            <span id="aoa-value">4.0°</span>
+                        </label>
+                        <input type="range" id="aoa-slider" min="-5" max="25" step="0.5" value="4">
+                    </div>
+
+                    <div class="wind-speed-control">
+                        <label for="flap-slider">
+                            Flap Deflection:
+                            <span id="flap-value">0°</span>
+                        </label>
+                        <input type="range" id="flap-slider" min="0" max="30" step="1" value="0">
+                    </div>
+
+                    <div class="wind-speed-control">
+                        <label for="naca-input">Custom NACA 4-Digit:</label>
+                        <div style="display: flex; gap: 6px; margin-top: 4px;">
+                            <input type="text" id="naca-input" value="0012" maxlength="4" pattern="[0-9]{4}" style="width: 68px; padding: 4px 8px; border-radius: 5px; background: #131c2e; color: #00e5ff; border: 1px solid #2a466b; font-weight: bold;">
+                            <button type="button" class="mini-btn" id="morph-naca-btn">Morph 3D</button>
+                        </div>
+                    </div>
+
+                    <span id="stall-badge" style="color: #00e5ff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px;">
+                        LAMINAR FLOW
+                    </span>
+
+                    <button id="airflow-toggle" type="button">
+                        Stop Airflow
+                    </button>
+
+                </div>
+
+                <p class="shortcut-hint">
+                    Mouse: Drag to orbit, Scroll to zoom &nbsp;|&nbsp; Keys: <strong>↑ / ↓</strong> Angle of Attack, <strong>← / →</strong> Wind Speed, <strong>Space</strong> Pause/Resume
+                </p>
+
+                <div class="physics-panel">
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <h2>Aerodynamics Analysis</h2>
+                        <button type="button" class="mini-btn" id="export-csv-btn">⬇ Export Telemetry (CSV)</button>
+                    </div>
+
+                    <!-- Environment / Fluid Density Presets -->
+                    <div class="preset-bar">
+                        <span style="font-size: 0.82rem; color: #8292aa; font-weight: 600;">ENVIRONMENT PRESETS:</span>
+                        <button type="button" class="mini-btn env-btn active-preset" data-density="1.225" data-viscosity="0.0000181" data-sos="343">Sea Level (1.225 kg/m³)</button>
+                        <button type="button" class="mini-btn env-btn" data-density="0.380" data-viscosity="0.0000143" data-sos="295">35,000 ft Cruise (0.380 kg/m³)</button>
+                        <button type="button" class="mini-btn env-btn" data-density="0.020" data-viscosity="0.0000113" data-sos="240">Mars Atmosphere (0.020 kg/m³)</button>
+                        <button type="button" class="mini-btn env-btn" data-density="997" data-viscosity="0.00089" data-sos="1480">Water / Hydrofoil (997 kg/m³)</button>
+                    </div>
+
+                    <div class="physics-inputs">
+
+                        <label>
+                            Air / Fluid Density (kg/m³)
+                            <input type="number" id="air-density" value="1.225" step="0.001">
+                        </label>
+
+                        <label>
+                            Wing Area (m²)
+                            <input type="number" id="wing-area" value="10" step="0.1">
+                        </label>
+
+                        <label>
+                            Aircraft Weight (N)
+                            <input type="number" id="aircraft-weight" value="25" step="1">
+                        </label>
+
+                        <label>
+                            Lift Coefficient (CL)
+                            <input type="number" id="lift-coefficient" value="0.44" step="0.01">
+                        </label>
+
+                        <label>
+                            Drag Coefficient (CD)
+                            <input type="number" id="drag-coefficient" value="0.02" step="0.005">
+                        </label>
+
+                    </div>
+
+                    <button id="calculate-aero">Calculate Aerodynamics</button>
+
+                    <!-- Flight Envelope & Status Banner -->
+                    <div class="flight-banner">
+                        <div>
+                            <small style="color: #8292aa; display: block;">FLIGHT ENVELOPE STATUS</small>
+                            <strong id="flight-status-text" style="color: #00e5ff; font-size: 1.05rem;">DESCENDING (Lift &lt; Weight)</strong>
+                        </div>
+                        <div>
+                            <small style="color: #8292aa; display: block;">STALL SPEED (V_stall)</small>
+                            <strong id="stall-speed-result" style="color: #e8effa; font-size: 1.05rem;">0.00 m/s</strong>
+                        </div>
+                        <div>
+                            <small style="color: #8292aa; display: block;">REYNOLDS NUMBER (Re)</small>
+                            <strong id="reynolds-result" style="color: #e8effa; font-size: 1.05rem;">0</strong>
+                        </div>
+                        <div>
+                            <small style="color: #8292aa; display: block;">MACH NUMBER</small>
+                            <strong id="mach-result" style="color: #e8effa; font-size: 1.05rem;">0.000</strong>
+                        </div>
+                    </div>
+
+                    <div class="physics-results">
+
+                        <div>
+                            <h3>Lift Force</h3>
+                            <p id="lift-result">0 N</p>
+                        </div>
+
+                        <div>
+                            <h3>Drag Force</h3>
+                            <p id="drag-result">0 N</p>
+                        </div>
+
+                        <div>
+                            <h3>Lift / Drag Ratio</h3>
+                            <p id="ld-result">0</p>
+                        </div>
+
+                    </div>
+
+                    <!-- STAGE 5: AERODYNAMICS GRAPHS -->
+                    <div class="graphs-section">
+                        <h2>Aerodynamics Graphs</h2>
+
+                        <div class="graph-container">
+                            <h3>Lift vs Wind Velocity</h3>
+                            <canvas id="lift-chart"></canvas>
+                        </div>
+
+                        <div class="graph-container">
+                            <h3>Drag vs Wind Velocity</h3>
+                            <canvas id="drag-chart"></canvas>
+                        </div>
+
+                        <div class="graph-container">
+                            <h3>CL vs Angle of Attack (Live Stall Curve)</h3>
+                            <canvas id="aoa-polar-chart"></canvas>
+                        </div>
+
+                        <div class="graph-container">
+                            <h3>Drag Polar (CL vs CD)</h3>
+                            <canvas id="drag-polar-chart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h2>3D Wing Laboratory</h2>
+                <p>Interactive aircraft wing development — Full Aerodynamic Suite.</p>
+            </div>
+            </div>
+        </section>
+
+        <!-- WIND TUNNEL -->
+        <section id="windtunnel" class="page">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Virtual Wind Tunnel</h2>
+                        <p>Dedicated 3D airflow observation chamber with upwash/downwash streamlines, Bernoulli pressure gradient &amp; wingtip vortices.</p>
+                    </div>
+                    <span class="tag">LIVE TUNNEL</span>
+                </div>
+
+                <div id="windtunnel-stage"></div>
+            </div>
+        </section>
+
+        <!-- PHYSICS ENGINE -->
+        <section id="physics" class="page">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Aerodynamics Physics Engine</h2>
+                        <p>Interactive lift, drag, Reynolds number, and stall speed calculator.</p>
+                    </div>
+                    <span class="tag">LIVE CALCULATOR</span>
+                </div>
+
+                <div id="physics-stage"></div>
+            </div>
+
+            <div class="panel" style="margin-top: 20px;">
+                <div class="panel-heading">
+                    <div>
+                        <h3>How the Physics Works</h3>
+                        <p>Core equations used in AEROVISION</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <span><strong>Lift Equation:</strong></span>
+                    <strong>L = 0.5 × ρ × V² × A × C<sub>L</sub></strong>
+                </div>
+                <div class="info-row">
+                    <span><strong>Drag Equation:</strong></span>
+                    <strong>D = 0.5 × ρ × V² × A × C<sub>D</sub></strong>
+                </div>
+                <div class="info-row">
+                    <span><strong>Stall Speed Equation:</strong></span>
+                    <strong>V<sub>stall</sub> = √(2W / (ρ × A × C<sub>L,max</sub>))</strong>
+                </div>
+                <div class="info-row">
+                    <span><strong>Reynolds Number:</strong></span>
+                    <strong>Re = (ρ × V × c) / μ</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERFORMANCE ANALYTICS -->
+        <section id="performance" class="page">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Performance Analytics</h2>
+                        <p>Live aerodynamic efficiency, stall polar curves, and NACA profile comparison.</p>
+                    </div>
+                    <span class="tag">LIVE ANALYTICS</span>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom: 20px;">
+                    <div class="stat-card">
+                        <p>CURRENT LIFT</p>
+                        <h2 id="perf-lift">0 N</h2>
+                        <span>Upward aerodynamic force</span>
+                    </div>
+                    <div class="stat-card">
+                        <p>CURRENT DRAG</p>
+                        <h2 id="perf-drag">0 N</h2>
+                        <span>Air resistance force</span>
+                    </div>
+                    <div class="stat-card">
+                        <p>LIFT-TO-DRAG RATIO (L/D)</p>
+                        <h2 id="perf-ld">0</h2>
+                        <span>Overall wing efficiency</span>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top: 20px;">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Wing Profile Comparison &amp; 3D Morphing</h3>
+                            <p>Compare standard NACA airfoil profiles and morph the 3D wing mesh directly.</p>
+                        </div>
+                        <span class="tag">PROFILES</span>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                        <label for="wing-profile-select"><strong>Select Wing Profile:</strong></label>
+                        <select id="wing-profile-select" style="padding: 8px 12px; border-radius: 6px; background: #131c2e; color: #e8effa; border: 1px solid #2a3b55;">
+                            <option value="0012">NACA 0012 — Symmetric Trainer (0% Camber, 12% Thick)</option>
+                            <option value="2412">NACA 2412 — General Aviation / Cessna (2% Camber, 12% Thick)</option>
+                            <option value="4415">NACA 4415 — High-Lift / Glider (4% Camber, 15% Thick)</option>
+                            <option value="0008">NACA 0008 — Thin High-Speed Airfoil (0% Camber, 8% Thick)</option>
+                        </select>
+                        <button id="apply-profile-btn" type="button" class="primary-button" style="width: auto; padding: 8px 16px;">
+                            Apply &amp; Morph 3D Wing
+                        </button>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid #2a3b55; color: #36d9e8;">
+                                    <th style="padding: 10px;">Wing Profile</th>
+                                    <th style="padding: 10px;">Type</th>
+                                    <th style="padding: 10px;">Max Camber</th>
+                                    <th style="padding: 10px;">Thickness</th>
+                                    <th style="padding: 10px;">Zero-Lift AoA</th>
+                                    <th style="padding: 10px;">Best Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #1e2a3d;">
+                                    <td style="padding: 10px;"><strong>NACA 0012</strong></td>
+                                    <td style="padding: 10px;">Symmetric</td>
+                                    <td style="padding: 10px;">0.0%</td>
+                                    <td style="padding: 10px;">12%</td>
+                                    <td style="padding: 10px;">0.0°</td>
+                                    <td style="padding: 10px;">Aerobatics &amp; tail fins</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #1e2a3d;">
+                                    <td style="padding: 10px;"><strong>NACA 2412</strong></td>
+                                    <td style="padding: 10px;">Lightly Cambered</td>
+                                    <td style="padding: 10px;">2.0% at 40% chord</td>
+                                    <td style="padding: 10px;">12%</td>
+                                    <td style="padding: 10px;">-2.1°</td>
+                                    <td style="padding: 10px;">General aviation (e.g., Cessna 172)</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #1e2a3d;">
+                                    <td style="padding: 10px;"><strong>NACA 4415</strong></td>
+                                    <td style="padding: 10px;">Heavily Cambered</td>
+                                    <td style="padding: 10px;">4.0% at 40% chord</td>
+                                    <td style="padding: 10px;">15%</td>
+                                    <td style="padding: 10px;">-4.2°</td>
+                                    <td style="padding: 10px;">High-lift gliders &amp; slow flight</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px;"><strong>NACA 0008</strong></td>
+                                    <td style="padding: 10px;">Low-Drag Thin</td>
+                                    <td style="padding: 10px;">0.0%</td>
+                                    <td style="padding: 10px;">8%</td>
+                                    <td style="padding: 10px;">0.0°</td>
+                                    <td style="padding: 10px;">High-speed jets</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="performance-stage"></div>
+            </div>
+        </section>
+
+        <footer>
+            AEROVISION © 2026 | INTERACTIVE AEROSPACE LABORATORY &nbsp;|&nbsp; DESIGNED &amp; DEVELOPED BY <strong>ANAND SRIVASTAVA</strong>
+        </footer>
+
+    </main>
+
+</div>
+<script type="module" src="wing3d.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,669 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #080d17;
+    --sidebar: #0c1422;
+    --panel: #111c2d;
+    --border: #223149;
+    --text: #e8effa;
+    --muted: #8292aa;
+    --blue: #38a5ff;
+    --cyan: #36d9e8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.logo-icon {
+    font-size: 35px;
+    color: var(--cyan);
+}
+
+.logo h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.logo small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.nav-title, .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+nav {
+    margin-top: 20px;
+}
+
+.nav-link {
+    display: block;
+    padding: 14px 13px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #172b42;
+    color: var(--cyan);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #65d9a1;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding-top: 25px;
+}
+
+.sidebar-bottom small {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #65d9a1;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 22px;
+}
+
+.breadcrumb {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.topbar h2 {
+    font-size: 20px;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.live-status {
+    font-size: 10px;
+    color: #65d9a1;
+}
+
+.user-avatar {
+    background: #17334f;
+    color: var(--cyan);
+    padding: 12px;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(110deg, #142b43, #101b2d);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 35px;
+    margin: 30px 0;
+    overflow: hidden;
+}
+
+.welcome-section h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin: 15px 0 10px;
+}
+
+.welcome-section h1 span {
+    color: var(--cyan);
+}
+
+.welcome-section p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.wing-symbol {
+    font-size: 75px;
+    color: var(--cyan);
+    opacity: 0.6;
+    transform: rotate(-15deg);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.section-heading p, .panel-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.date-label, .tag {
+    font-size: 9px;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card, .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 20px;
+}
+
+.stat-icon {
+    font-size: 22px;
+    color: var(--cyan);
+    margin-bottom: 17px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.stat-card h2 {
+    margin: 12px 0;
+    font-size: 26px;
+}
+
+.stat-card h2 small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stat-card span {
+    font-size: 10px;
+    color: #65d9a1;
+}
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.panel-heading h3, .project-panel h3 {
+    font-size: 14px;
+}
+
+.simulation-visual {
+    height: 260px;
+    background: radial-gradient(ellipse at center, #15334c, #091321);
+    border: 1px solid #1e3852;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.radar-circle {
+    width: 190px;
+    height: 190px;
+    border: 1px solid #236082;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 35px #1679a033;
+}
+
+.aircraft {
+    font-size: 65px;
+    color: var(--cyan);
+    z-index: 2;
+    transform: rotate(-15deg);
+    text-shadow: 0 0 25px #36d9e8;
+}
+
+.airflow-line {
+    position: absolute;
+    height: 1px;
+    width: 90%;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0.4;
+}
+
+.line-one { top: 35%; }
+.line-two { top: 50%; }
+.line-three { top: 65%; }
+
+.visual-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+}
+
+.simulation-visual p {
+    position: absolute;
+    bottom: 12px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.control-item {
+    margin-bottom: 25px;
+}
+
+.control-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.control-item label span {
+    color: var(--cyan);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--cyan);
+}
+
+.primary-button {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #168bd8, #22b9ca);
+    color: white;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    filter: brightness(1.15);
+}
+
+.project-panel h3 {
+    margin-bottom: 20px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+}
+
+.info-row span {
+    color: var(--muted);
+}
+
+.info-row strong {
+    font-weight: 500;
+}
+
+#performanceChart {
+    max-height: 240px;
+}
+
+.placeholder-panel {
+    min-height: 250px;
+}
+
+.placeholder-panel p {
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active-page {
+    display: block;
+}
+
+footer {
+    margin-top: 35px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .workspace-grid, .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+    .logo h2, .logo small, .nav-title,
+    .nav-link:not(.active), .sidebar-bottom small {
+        display: none;
+    }
+    .logo {
+        justify-content: center;
+    }
+    .nav-link {
+        font-size: 0;
+        text-align: center;
+    }
+    .main-content {
+        padding: 20px 12px;
+    }
+    .welcome-section {
+        padding: 22px;
+    }
+    .top-right .live-status {
+        display: none;
+    }
+}
+.wing-viewer {
+    width: 100%;
+    min-height: 450px;
+    background: #071426;
+    border: 1px solid #16466b;
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+#wing-3d-container {
+    width: 100%;
+    height: 420px;
+}
+
+#wing-3d-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wing-viewer p {
+    color: #8caec8;
+    text-align: center;
+    font-size: 13px;
+}
+/* WIND TUNNEL CONTROLS */
+
+.wind-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px;
+    margin-top: 15px;
+    background: #10243b;
+    border: 1px solid #16466b;
+    border-radius: 10px;
+}
+
+.wind-speed-control {
+    flex: 1;
+    min-width: 180px;
+}
+
+.wind-speed-control label {
+    display: block;
+    color: #d8eaff;
+    margin-bottom: 12px;
+}
+
+#wind-speed-value {
+    color: #00d9ff;
+    font-weight: bold;
+}
+
+#wind-speed {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #00d9ff;
+}
+
+#airflow-toggle {
+    background: #087fa5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#airflow-toggle:hover {
+    background: #00a6d6;
+}
+
+/* =================================
+   STAGE 4: AERODYNAMICS PHYSICS PANEL
+================================= */
+
+.physics-panel {
+    margin-top: 25px;
+    padding: 22px;
+    background: #0d2035;
+    border: 1px solid #16466b;
+    border-radius: 12px;
+}
+
+.physics-panel h2 {
+    color: #00d9ff;
+    margin-bottom: 22px;
+}
+
+.physics-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.physics-inputs label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #d8eaff;
+    font-size: 14px;
+}
+
+.physics-inputs input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    background: #071426;
+    color: white;
+    border: 1px solid #245477;
+    border-radius: 7px;
+    outline: none;
+}
+
+.physics-inputs input:focus {
+    border-color: #00d9ff;
+}
+
+#calculate-aero {
+    padding: 12px 22px;
+    background: #087fa5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#calculate-aero:hover {
+    background: #00a6d6;
+}
+
+.physics-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.physics-results div {
+    padding: 18px;
+    text-align: center;
+    background: #102b45;
+    border: 1px solid #16466b;
+    border-radius: 9px;
+}
+
+.physics-results h3 {
+    color: #9bc8e8;
+    font-size: 14px;
+}
+
+.physics-results p {
+    color: #00d9ff;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .physics-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .physics-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ======================================
+   STAGE 5: AERODYNAMICS GRAPHS
+====================================== */
+
+.graphs-section {
+    margin-top: 30px;
+}
+
+.graphs-section h2 {
+    color: #00d9ff;
+    margin-bottom: 20px;
+}
+
+.graph-container {
+    background: #102b45;
+    border: 1px solid #16466b;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.graph-container h3 {
+    color: #d8eaff;
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.graph-container canvas {
+    width: 100% !important;
+    max-height: 300px;
+}
