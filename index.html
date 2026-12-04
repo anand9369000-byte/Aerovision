@@ -6,7 +6,7 @@
     <title>AEROVISION | Aerospace Laboratory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071426'/%3E%3Cpath d='M10 38 L54 20 L36 46 L29 36 Z' fill='%2300e5ff'/%3E%3Cpath d='M29 36 L54 20 L33 39 Z' fill='%23168bd2'/%3E%3C/svg%3E">
     <meta property="og:title" content="AEROVISION | 3D Aerodynamics Laboratory">
-    <meta property="og:description" content="Interactive 3D Virtual Wind Tunnel with NACA airfoil morphing, Bernoulli pressure heatmaps, and real-time flight physics.">
+    <meta property="og:description" content="Interactive 3D Virtual Wind Tunnel with smooth NACA airfoil morphing, Schlieren optics, shock waves, aeroelastic flex, ISA atmosphere, and aerodynamic heating.">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="importmap">
@@ -52,14 +52,62 @@
             background: #0d1c30;
             border: 1px solid #243b5a;
         }
+        .tour-card {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0e243d, #132d4a);
+            border: 1px solid #00e5ff;
+        }
+        .principle-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .principle-box {
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #0a1729;
+            border: 1px solid #1e3554;
+            font-size: 0.8rem;
+        }
+        .principle-box strong {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.82rem;
+        }
         .shortcut-hint {
             font-size: 0.78rem;
             color: #8292aa;
             margin-top: 6px;
         }
+        #wing-3d-container {
+            position: relative;
+        }
         #wing-3d-container:fullscreen {
             width: 100vw !important;
             height: 100vh !important;
+        }
+        #wing-hover-tooltip {
+            position: absolute;
+            pointer-events: none;
+            display: none;
+            z-index: 25;
+            padding: 8px 11px;
+            border-radius: 7px;
+            background: rgba(7, 20, 38, 0.92);
+            border: 1px solid #00e5ff;
+            color: #e8effa;
+            font-size: 0.76rem;
+            line-height: 1.45;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
         }
     </style>
 </head>
@@ -86,12 +134,13 @@
             <a href="#" class="nav-link" data-page="windtunnel">〰 Wind Tunnel</a>
             <a href="#" class="nav-link" data-page="physics">∑ Physics Engine</a>
             <a href="#" class="nav-link" data-page="performance">▥ Performance</a>
+            <a href="#" class="nav-link" data-page="atmosphere">🔥 Atmosphere &amp; Heating</a>
         </nav>
 
         <div class="sidebar-bottom">
             <div class="status-dot"></div>
             SYSTEM ONLINE
-            <small> AEROVISION v2.0 PRO</small>
+            <small> AEROVISION v3.4 EXHIBITION</small>
         </div>
     </aside>
 
@@ -180,7 +229,7 @@
                         <div class="airflow-line line-two"></div>
                         <div class="airflow-line line-three"></div>
                         <div class="visual-label">WING SIMULATION VIEW</div>
-                        <p>3D NACA morphing, wingtip vortices &amp; stall physics active</p>
+                        <p>Smooth NACA morphing, Bernoulli race, shock waves, ISA atmosphere &amp; hypersonic heating</p>
                     </div>
                 </div>
 
@@ -194,7 +243,7 @@
 
                     <div class="control-item">
                         <label>Wind Velocity <span id="dash-wind-val">2.0 m/s</span></label>
-                        <input type="range" id="dash-wind-slider" min="0.5" max="15" step="0.5" value="2">
+                        <input type="range" id="dash-wind-slider" min="0.5" max="900" step="0.5" value="2">
                     </div>
 
                     <div class="control-item">
@@ -242,7 +291,7 @@
                     </div>
                     <div class="info-row">
                         <span>Version</span>
-                        <strong>2.0.0 (Full Suite)</strong>
+                        <strong>3.4.0 (Exhibition Edition)</strong>
                     </div>
                     <div class="info-row">
                         <span>Developed By</span>
@@ -263,18 +312,87 @@
             <div class="panel placeholder-panel">
             <div class="wing-viewer">
 
-                <!-- Camera & Viewport Controls -->
+                <!-- ONE-CLICK EXPERIMENT SCENARIOS, TOUR, CHALLENGE & RECORDER -->
+                <div class="preset-bar" style="padding-bottom: 8px; border-bottom: 1px solid #1e3350;">
+                    <span style="font-size: 0.8rem; color: #00e5ff; font-weight: 700;">EXPERIMENTS:</span>
+                    <button type="button" class="mini-btn scenario-btn" data-scenario="takeoff">🛫 Takeoff Config</button>
+                    <button type="button" class="mini-btn scenario-btn" data-scenario="supersonic">⚡ Mach 2 Supersonic</button>
+                    <button type="button" class="mini-btn scenario-btn" data-scenario="mars">🔴 Mars Hover</button>
+                    <button type="button" class="mini-btn scenario-btn" data-scenario="groundflare">🛬 Ground Effect Flare</button>
+                    <button type="button" class="mini-btn scenario-btn" data-scenario="stall">⚠️ Deep Stall</button>
+
+                    <div style="margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button type="button" class="mini-btn" id="tour-toggle-btn" style="border-color: #00e5ff; color: #00e5ff;">🎓 Guided Tour</button>
+                        <button type="button" class="mini-btn" id="challenge-toggle-btn" style="border-color: #ffd166; color: #ffd166;">🏆 Visitor Challenge</button>
+                        <button type="button" class="mini-btn" id="record-btn" style="border-color: #ff4d4d; color: #ff8080;">● Rec</button>
+                        <button type="button" class="mini-btn" id="replay-btn" disabled>▶ Replay (0s)</button>
+                    </div>
+                </div>
+
+                <!-- GUIDED LAB TOUR BANNER -->
+                <div id="guided-tour-card" class="tour-card">
+                    <div style="max-width: 72%;">
+                        <strong id="tour-step-title" style="color: #00e5ff; font-size: 0.95rem; display: block;">Step 1/6: Bernoulli Pressure Differential</strong>
+                        <p id="tour-step-desc" style="color: #d8eaff; font-size: 0.84rem; margin: 4px 0 0 0;">Comparing NACA 4415 camber at 4° AoA: accelerated upper-surface flow creates cyan low-pressure suction while lower-surface compression generates positive lift.</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="mini-btn" id="tour-prev-btn">← Prev</button>
+                        <button type="button" class="mini-btn active-preset" id="tour-next-btn">Next Step →</button>
+                        <button type="button" class="mini-btn" id="tour-close-btn">✕</button>
+                    </div>
+                </div>
+
+                <!-- EXHIBITION VISITOR CHALLENGE BANNER -->
+                <div id="visitor-challenge-card" class="tour-card" style="border-color: #ffd166;">
+                    <div>
+                        <strong style="color: #ffd166; font-size: 0.95rem; display: block;">🏆 Exhibition Engineering Challenge: Lift a 40 N Payload Efficiently!</strong>
+                        <p style="color: #d8eaff; font-size: 0.82rem; margin: 4px 0 0 0;">Adjust Airfoil Camber, Angle of Attack, Flaps, or Winglets to achieve <strong>Lift ≥ 40 N</strong> and <strong>L/D ≥ 16</strong> without stalling!</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span id="challenge-rank-badge" style="padding: 6px 12px; border-radius: 6px; background: #132238; border: 1px solid #ffd166; color: #ffd166; font-weight: 700; font-size: 0.82rem;">
+                            Status: Testing...
+                        </span>
+                        <button type="button" class="mini-btn" id="challenge-close-btn">✕</button>
+                    </div>
+                </div>
+
+                <!-- Camera, Optics & Viewport Controls -->
                 <div class="camera-bar">
-                    <span style="font-size: 0.8rem; color: #8292aa; font-weight: 600;">CAMERA VIEW:</span>
+                    <span style="font-size: 0.8rem; color: #8292aa; font-weight: 600;">CAMERA:</span>
                     <button type="button" class="mini-btn cam-btn active-preset" data-cam="iso">Isometric</button>
                     <button type="button" class="mini-btn cam-btn" data-cam="side">Side Profile</button>
                     <button type="button" class="mini-btn cam-btn" data-cam="top">Top Planform</button>
                     <button type="button" class="mini-btn cam-btn" data-cam="front">Front Edge</button>
-                    <button type="button" class="mini-btn" id="fullscreen-btn" style="margin-left: auto;">⛶ Fullscreen 3D</button>
+                    <button type="button" class="mini-btn" id="auto-orbit-btn">🎥 Auto-Orbit: OFF</button>
+
+                    <button type="button" class="mini-btn active-preset" id="bernoulli-race-toggle" style="margin-left: 6px;">🏎 Bernoulli Race: ON</button>
+                    <button type="button" class="mini-btn" id="schlieren-toggle">🔬 Schlieren: OFF</button>
+                    <button type="button" class="mini-btn" id="tunnel-box-toggle">🧊 Tunnel Box: OFF</button>
+                    <button type="button" class="mini-btn" id="snapshot-btn" style="margin-left: auto;">📷 Snapshot PNG</button>
+                    <button type="button" class="mini-btn" id="fullscreen-btn">⛶ Fullscreen</button>
                 </div>
 
-                <div id="wing-3d-container"></div>
+                <div id="wing-3d-container">
+                    <div id="wing-hover-tooltip"></div>
+                </div>
 
+                <!-- LIVE WORKING-PRINCIPLE EXPLAINER CARDS (FOR EXHIBITION VISITORS) -->
+                <div class="principle-strip">
+                    <div class="principle-box">
+                        <strong style="color: #00e5ff;">1. Bernoulli's Principle (Speed → Pressure)</strong>
+                        <span id="bernoulli-hud-text" style="color: #b8cde6;">Cyan upper air parcels move faster over curved camber than amber lower parcels, lowering top pressure to create upward suction.</span>
+                    </div>
+                    <div class="principle-box">
+                        <strong style="color: #00ff9d;">2. Newton's 3rd Law (Action → Reaction)</strong>
+                        <span id="newton-hud-text" style="color: #b8cde6;">Wing deflects air downward (downwash); equal &amp; opposite upward reaction lifts the aircraft when Lift &gt; Weight.</span>
+                    </div>
+                    <div class="principle-box">
+                        <strong style="color: #ff6b4a;">3. Stagnation Point &amp; Stall Separation</strong>
+                        <span id="stagnation-hud-text" style="color: #b8cde6;">Red nose dot marks the Stagnation Point (V = 0, max pressure). Beyond 16° AoA, flow detaches into swirling Karman vortices.</span>
+                    </div>
+                </div>
+
+                <!-- PRIMARY FLIGHT CONTROLS -->
                 <div class="wind-controls" style="flex-wrap: wrap; gap: 14px;">
 
                     <div class="wind-speed-control">
@@ -282,7 +400,7 @@
                             Wind Velocity:
                             <span id="wind-speed-value">2.0 m/s</span>
                         </label>
-                        <input type="range" id="wind-speed" min="0.5" max="15" step="0.5" value="2">
+                        <input type="range" id="wind-speed" min="0.5" max="900" step="0.5" value="2">
                     </div>
 
                     <div class="wind-speed-control">
@@ -319,15 +437,76 @@
 
                 </div>
 
+                <!-- ADVANCED AERODYNAMIC CONTROLS -->
+                <div class="wind-controls" style="flex-wrap: wrap; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e3350;">
+
+                    <div class="wind-speed-control">
+                        <label for="sweep-slider">
+                            Wing Sweep (Λ): <span id="sweep-value">10°</span>
+                        </label>
+                        <input type="range" id="sweep-slider" min="0" max="40" step="1" value="10">
+                    </div>
+
+                    <div class="wind-speed-control">
+                        <label for="aileron-slider">
+                            Aileron Roll: <span id="aileron-value">0°</span>
+                        </label>
+                        <input type="range" id="aileron-slider" min="-20" max="20" step="1" value="0">
+                    </div>
+
+                    <button type="button" class="mini-btn" id="winglet-toggle">Winglets: OFF</button>
+                    <button type="button" class="mini-btn" id="ghost-toggle">Ghost Wing (0012): OFF</button>
+                    <button type="button" class="mini-btn" id="smoke-clear-btn">Clear Smoke</button>
+                    <button type="button" class="mini-btn" id="maxld-btn" style="background: #1a2d4c; border-color: #38bdf8; color: #7ceeff;">
+                        🎯 Optimize Max L/D
+                    </button>
+                    <button type="button" class="mini-btn" id="autotrim-btn" style="background: #0f3b3e; border-color: #00ff9d; color: #00ff9d;">
+                        ⚖ Auto-Trim Level (L = W)
+                    </button>
+
+                </div>
+
+                <!-- STRUCTURAL FLEX, GROUND EFFECT & 3D PRESSURE VECTORS -->
+                <div class="wind-controls" style="flex-wrap: wrap; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e3350;">
+
+                    <div class="wind-speed-control">
+                        <label for="ground-height-slider">
+                            Ground Height (h/b): <span id="ground-height-value">1.00 (Free Air)</span>
+                        </label>
+                        <input type="range" id="ground-height-slider" min="0.05" max="1.0" step="0.05" value="1.0">
+                    </div>
+
+                    <button type="button" class="mini-btn" id="runway-toggle">Ground Effect Runway: OFF</button>
+                    <button type="button" class="mini-btn active-preset" id="flex-toggle">Aeroelastic Flex: ON</button>
+                    <button type="button" class="mini-btn" id="vectors-toggle">3D Pressure Vectors: OFF</button>
+
+                    <span id="structural-readout" style="font-size: 0.78rem; color: #7ceeff; margin-left: auto;">
+                        Tip Deflection: 0.00 m (1.0 G)
+                    </span>
+
+                </div>
+
                 <p class="shortcut-hint">
-                    Mouse: Drag to orbit, Scroll to zoom &nbsp;|&nbsp; Keys: <strong>↑ / ↓</strong> Angle of Attack, <strong>← / →</strong> Wind Speed, <strong>Space</strong> Pause/Resume
+                    Mouse: Hover wing to inspect local C<sub>p</sub>, Drag to orbit, Scroll to zoom, <strong>Double-Click</strong> tunnel to release smoke &nbsp;|&nbsp; Keys: <strong>↑ / ↓</strong> AoA, <strong>← / →</strong> Wind Speed, <strong>Space</strong> Pause/Resume
                 </p>
+
+                <!-- 2D AIRFOIL CROSS-SECTION, Cp PLOT & LIVE AIRCRAFT CLIMB HUD -->
+                <div style="margin: 14px 0; padding: 12px; border-radius: 8px; background: #0b182b; border: 1px solid #1e3554;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                        <strong style="color: #00e5ff; font-size: 0.9rem;">2D Airfoil Cross-Section, Chordwise C<sub>p</sub> &amp; Live Aircraft Climb Response</strong>
+                        <span id="bl-transition-readout" style="font-size: 0.78rem; color: #ffb84d;">Boundary Layer Transition: 42% chord</span>
+                    </div>
+                    <canvas id="airfoil-2d-canvas" width="900" height="175" style="width: 100%; height: 175px; border-radius: 6px; background: #071222; display: block;"></canvas>
+                </div>
 
                 <div class="physics-panel">
 
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <h2>Aerodynamics Analysis</h2>
-                        <button type="button" class="mini-btn" id="export-csv-btn">⬇ Export Telemetry (CSV)</button>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="mini-btn" id="chart-regime-toggle">📊 Chart Scale: Subsonic (1–15 m/s)</button>
+                            <button type="button" class="mini-btn" id="export-csv-btn">⬇ Export Telemetry (CSV)</button>
+                        </div>
                     </div>
 
                     <!-- Environment / Fluid Density Presets -->
@@ -385,8 +564,16 @@
                             <strong id="reynolds-result" style="color: #e8effa; font-size: 1.05rem;">0</strong>
                         </div>
                         <div>
-                            <small style="color: #8292aa; display: block;">MACH NUMBER</small>
+                            <small style="color: #8292aa; display: block;">MACH / SHOCK ANGLE</small>
                             <strong id="mach-result" style="color: #e8effa; font-size: 1.05rem;">0.000</strong>
+                        </div>
+                        <div>
+                            <small style="color: #8292aa; display: block;">DYNAMIC PRESSURE (q)</small>
+                            <strong id="dyn-pressure-result" style="color: #e8effa; font-size: 1.05rem;">0.0 Pa</strong>
+                        </div>
+                        <div>
+                            <small style="color: #8292aa; display: block;">ACOUSTIC / SONIC BOOM</small>
+                            <strong id="sonic-boom-result" style="color: #8292aa; font-size: 1.05rem;">Subsonic (Quiet)</strong>
                         </div>
                     </div>
 
@@ -419,7 +606,7 @@
                         </div>
 
                         <div class="graph-container">
-                            <h3>Drag vs Wind Velocity</h3>
+                            <h3>Drag vs Wind Velocity (Wave Drag Rise)</h3>
                             <canvas id="drag-chart"></canvas>
                         </div>
 
@@ -431,6 +618,11 @@
                         <div class="graph-container">
                             <h3>Drag Polar (CL vs CD)</h3>
                             <canvas id="drag-polar-chart"></canvas>
+                        </div>
+
+                        <div class="graph-container" style="grid-column: 1 / -1;">
+                            <h3>Spanwise Lift Distribution (Actual Wing vs. Ideal Elliptical Loading)</h3>
+                            <canvas id="spanwise-chart"></canvas>
                         </div>
                     </div>
 
@@ -603,6 +795,126 @@
             </div>
         </section>
 
+        <!-- ATMOSPHERE & AERODYNAMIC HEATING -->
+        <section id="atmosphere" class="page">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Atmospheric Conditions &amp; Aerodynamic Heating</h2>
+                        <p>International Standard Atmosphere (ISA) solver &amp; Supersonic/Hypersonic Stagnation Thermal Protection Simulator</p>
+                    </div>
+                    <span class="tag">ISA + THERMAL TPS</span>
+                </div>
+
+                <div class="workspace-grid" style="margin-top: 14px;">
+
+                    <!-- LEFT: ISA ATMOSPHERE SIMULATOR -->
+                    <div class="panel" style="background: #0a1729; border: 1px solid #1e3554;">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>1. Atmospheric Condition Simulator (ISA)</h3>
+                                <p>Troposphere &amp; Stratosphere density, temperature &amp; Mach scaling</p>
+                            </div>
+                        </div>
+
+                        <div class="control-item">
+                            <label>Geometric Altitude: <span id="isa-alt-val" style="color:#00e5ff; font-weight:700;">11,000 m (Stratosphere)</span></label>
+                            <input type="range" id="isa-alt-slider" min="0" max="40000" step="500" value="11000">
+                        </div>
+
+                        <div class="control-item">
+                            <label>ISA Temperature Offset (ΔT): <span id="isa-temp-offset-val" style="color:#ffb84d; font-weight:700;">0°C</span></label>
+                            <input type="range" id="isa-temp-offset-slider" min="-20" max="30" step="1" value="0">
+                        </div>
+
+                        <div class="control-item">
+                            <label>Quick Flight Altitude Presets:</label>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px;">
+                                <button type="button" class="mini-btn alt-preset-btn" data-alt="0" data-mach="0.85">🛫 Sea Level (M 0.85)</button>
+                                <button type="button" class="mini-btn alt-preset-btn active-preset" data-alt="11000" data-mach="2.2">✈️ Concorde Cruise (11 km, M 2.2)</button>
+                                <button type="button" class="mini-btn alt-preset-btn" data-alt="25000" data-mach="3.2">🖤 SR-71 Blackbird (25 km, M 3.2)</button>
+                                <button type="button" class="mini-btn alt-preset-btn" data-alt="40000" data-mach="8.5">☄️ Hypersonic Reentry (40 km, M 8.5)</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px;">
+                            <div class="stat-card" style="padding: 10px;">
+                                <p>AIR DENSITY (ρ)</p>
+                                <h2 id="isa-density-out" style="font-size: 1.2rem;">0.364 <small>kg/m³</small></h2>
+                            </div>
+                            <div class="stat-card" style="padding: 10px;">
+                                <p>SPEED OF SOUND (a)</p>
+                                <h2 id="isa-sos-out" style="font-size: 1.2rem;">295.1 <small>m/s</small></h2>
+                            </div>
+                            <div class="stat-card" style="padding: 10px;">
+                                <p>AMBIENT TEMP / PRESSURE</p>
+                                <h2 id="isa-tp-out" style="font-size: 1.05rem;">-56.5°C | 22.6 kPa</h2>
+                            </div>
+                            <div class="stat-card" style="padding: 10px;">
+                                <p>DENSITY ALTITUDE</p>
+                                <h2 id="isa-dalt-out" style="font-size: 1.2rem;">11,000 <small>m</small></h2>
+                            </div>
+                        </div>
+
+                        <button type="button" class="primary-button" id="sync-isa-to-lab-btn" style="margin-top: 14px;">
+                            Apply Atmosphere to 3D Wing Lab →
+                        </button>
+                    </div>
+
+                    <!-- RIGHT: AERODYNAMIC HEATING & TPS HEAT SHIELD SIMULATOR -->
+                    <div class="panel" style="background: #0a1729; border: 1px solid #1e3554;">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>2. Aerodynamic Heating &amp; Thermal Shield (TPS)</h3>
+                                <p>Stagnation compression heating T₀ = T∞(1 + 0.2 M²) &amp; nose thermal glow</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: center; margin: 8px 0;">
+                            <canvas id="heating-wing-canvas" width="420" height="210" style="border-radius: 8px; background: #060e1a; border: 1px solid #1e3554; width: 100%; max-width: 440px;"></canvas>
+                        </div>
+
+                        <div class="control-item">
+                            <label>Flight Mach Number (M): <span id="heat-mach-val" style="color:#ff9e00; font-weight:700;">Mach 2.2 (649 m/s)</span></label>
+                            <input type="range" id="heat-mach-slider" min="0.5" max="12.0" step="0.1" value="2.2">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end;">
+                            <div class="control-item">
+                                <label for="tps-material-select">Heat Shield Material:</label>
+                                <select id="tps-material-select" style="width: 100%; padding: 7px 10px; border-radius: 6px; background: #131c2e; color: #e8effa; border: 1px solid #2a466b;">
+                                    <option value="aluminum">2024-T3 Aluminum (Max 643°C)</option>
+                                    <option value="titanium" selected>Ti-6Al-4V Titanium (Max 800°C)</option>
+                                    <option value="silica">Shuttle Silica Tiles (Max 1,260°C)</option>
+                                    <option value="rcc">Reinforced Carbon-Carbon (Max 1,650°C)</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <label>Nose Radius: <span id="nose-rad-val" style="color:#00e5ff;">0.15 m</span></label>
+                                <input type="range" id="nose-rad-slider" min="0.05" max="0.60" step="0.05" value="0.15">
+                            </div>
+                        </div>
+
+                        <div class="flight-banner" style="margin-top: 10px; padding: 10px 12px;">
+                            <div>
+                                <small style="color:#8292aa; display:block;">STAGNATION TEMP (T₀)</small>
+                                <strong id="heat-t0-out" style="color:#ff9e00;">153°C (426 K)</strong>
+                            </div>
+                            <div>
+                                <small style="color:#8292aa; display:block;">PEAK HEAT FLUX (q̇)</small>
+                                <strong id="heat-flux-out" style="color:#00e5ff;">18.4 kW/m²</strong>
+                            </div>
+                            <div>
+                                <small style="color:#8292aa; display:block;">THERMAL INTEGRITY</small>
+                                <strong id="heat-status-out" style="color:#00ff9d;">✅ SAFE (Within Limit)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
         <footer>
             AEROVISION © 2026 | INTERACTIVE AEROSPACE LABORATORY &nbsp;|&nbsp; DESIGNED &amp; DEVELOPED BY <strong>ANAND SRIVASTAVA</strong>
         </footer>
@@ -611,6 +923,7 @@
 
 </div>
 <script type="module" src="wing3d.js"></script>
+<script type="module" src="atmosphere.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
